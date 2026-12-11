@@ -1,0 +1,67 @@
+# Grafik Dyżurów / Shift Planner
+
+PWA for shift workers: define your shifts, mark them on a month grid, and add them to your
+calendar as an `.ics` file. No account sign-in and no stored credentials. Polish by default,
+English in Settings.
+
+## Run
+
+```bash
+npm install
+npm run dev        # http://localhost:5173 (no service worker in dev)
+npm test           # unit tests (run in Europe/Warsaw time zone)
+npm run build      # production build in dist/
+npm run preview    # serve dist/ with the service worker active
+```
+
+Deploy `dist/` to any static HTTPS host (GitHub Pages, Netlify, Cloudflare Pages). The build
+uses relative paths, so a sub-path such as `/repo/` works.
+
+## How events reach the calendar
+
+`src/calendar/` holds a provider-neutral `CalendarProvider` interface. `IcsFileProvider` is the
+only provider for now, with three ways to deliver the file:
+
+- **open** (default in an iPhone Safari tab): the file goes into the `ics-export` cache and the
+  app navigates to `export/<name>.ics`. The service worker serves it as `text/calendar`, so
+  Safari shows its "Add All" preview.
+- **share** (default in the iPhone Home Screen app): the system share sheet, with the file
+  attached. The share sheet has no Calendar option, so the hint suggests emailing the file to
+  yourself, or using Safari. The Home Screen app never navigates to the file because it has no
+  back button.
+- **download** (desktop default): a regular download; opening the file imports it.
+
+A file can't tell the app whether the import worked, so the app asks the user to confirm. It then
+marks those shifts ✓, and "New" exports skip them.
+
+A future `GoogleCalendarProvider` can write directly (`directWrite`, `update`, `remove`) and
+return `{ kind: 'written' }`.
+
+## Moving shifts to another device
+
+Each browser and each Home Screen app has its own storage, so the phone and the laptop don't
+share data. Settings → "Move shifts to another device" saves the shift definitions (not the
+planned days) to a `.json` file in the `grafik-zmian/shifts` format (`src/domain/transfer.ts`),
+and loads such a file on the other device. On iPhone the file goes through the share sheet
+(Save to Files, AirDrop, Mail); elsewhere it downloads.
+
+A shift in the file replaces the local one with the same code (or, failing that, the same id)
+and keeps the local id, so planned days stay attached; the rest are added. Shifts only on this
+device are kept unless the user ticks "delete them" for an exact copy. That box starts ticked
+only when none of them has planned days. A preview shows each replacement as before → after
+and warns about planned days that would be cleared, before anything changes.
+
+This is deliberately kept apart from the calendar export: it lives in Settings, uses `.json` and
+"shift list" wording, and an `.ics` file picked by mistake gets its own error message.
+
+## Polish wording
+
+In Polish "zmiana" means both "shift" and "change", so the UI says "dyżur" (Dyżury, Twoje
+dyżury, Zapisz listę dyżurów), and the app is called "Grafik Dyżurów". Storage keys, calendar
+UIDs and the file format id still say `grafik-zmian`. Don't rename them: that would orphan saved
+data and calendar events.
+
+## Verify on an iPhone
+
+Delivery behaviour differs between Safari and a Home Screen app, and it has not yet been tested
+on a device. Check all three delivery options in both modes.
