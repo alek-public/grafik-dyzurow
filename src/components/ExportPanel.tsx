@@ -14,6 +14,12 @@ import { useAppState } from '../state';
 type Scope = 'new' | 'all';
 
 /** The hint describes what the main button actually does on this device. */
+const BUTTON_LABELS = {
+  open: 'export.buttonOpen',
+  share: 'export.buttonShare',
+  download: 'export.buttonDownload',
+} as const;
+
 const HINTS = {
   open: 'export.hintOpen',
   share: 'export.hintShare',
@@ -117,7 +123,7 @@ export function ExportPanel({
             disabled={!selected.length || busy}
             onClick={() => run(preferred)}
           >
-            {t('export.button')}
+            {t(BUTTON_LABELS[preferred])}
           </button>
           <div className="row row-center">
             {preferred !== 'download' && (

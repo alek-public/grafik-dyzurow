@@ -21,10 +21,12 @@ export const en: Dictionary = {
   'summary.empty': 'No shifts this month.',
   'summary.hours': '{n} h',
 
-  'export.title': 'Add to calendar',
+  'export.title': 'Calendar file',
   'export.scopeNew': 'New ({n})',
   'export.scopeAll': 'Whole month ({n})',
-  'export.button': 'Add to calendar',
+  'export.buttonOpen': 'Open calendar file',
+  'export.buttonShare': 'Share calendar file',
+  'export.buttonDownload': 'Download calendar file',
   'export.download': 'Download .ics file',
   'export.share': 'Share file',
   'export.nothingNew': 'All shifts this month are already in your calendar.',
@@ -70,7 +72,7 @@ export const en: Dictionary = {
   'transfer.intro':
     'The app on your phone and on your laptop keep separate storage. To have the same shifts on both, save them to a file here, send it to the other device (e.g. by email or AirDrop) and load it there.',
   'transfer.scope':
-    'The file holds only your shift definitions (names, times, colours, reminders), not your planned days. Nothing goes to your calendar: that’s what “Add to calendar” on the Schedule tab is for.',
+    'The file holds only your shift definitions (names, times, colours, reminders), not your planned days. Nothing goes to your calendar: that’s what “Calendar file” on the Schedule tab is for.',
   'transfer.save': 'Save shift list',
   'transfer.load': 'Load shift list',
   'transfer.fileName': 'shift-planner-shifts-{date}',
@@ -105,6 +107,8 @@ export const en: Dictionary = {
   'field.end': 'End',
   'field.reminder': 'Reminder',
   'field.location': 'Location (optional)',
+  'field.hour': 'Hour',
+  'field.minute': 'Minutes',
   'field.nextDay': 'next day',
   'field.duration': 'Length: {n}',
   'field.required': 'This field is required',
@@ -118,7 +122,7 @@ export const en: Dictionary = {
   'settings.language': 'Language',
   'settings.howTitle': 'How it works',
   'settings.how1':
-    'Define your shifts, mark days in the schedule and tap “Add to calendar”. The app creates a calendar file (.ics) that you import with one tap.',
+    'Define your shifts and mark days in the schedule. The app turns them into a calendar file (.ics) that you add to your calendar with one tap. The app itself never writes to your calendar.',
   'settings.how2': 'The app never asks you to sign in to Apple or Google and stores no passwords.',
   'settings.how3':
     'Events added from a file can’t be changed from the app later. If your schedule changes, edit or delete the event in your calendar and add the new shifts again.',

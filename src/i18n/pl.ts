@@ -20,10 +20,12 @@ export const pl = {
   'summary.empty': 'Brak dyżurów w tym miesiącu.',
   'summary.hours': '{n} h',
 
-  'export.title': 'Dodaj do kalendarza',
+  'export.title': 'Plik do kalendarza',
   'export.scopeNew': 'Nowe ({n})',
   'export.scopeAll': 'Cały miesiąc ({n})',
-  'export.button': 'Dodaj do kalendarza',
+  'export.buttonOpen': 'Otwórz plik do kalendarza',
+  'export.buttonShare': 'Udostępnij plik do kalendarza',
+  'export.buttonDownload': 'Pobierz plik do kalendarza',
   'export.download': 'Pobierz plik .ics',
   'export.share': 'Udostępnij plik',
   'export.nothingNew': 'Wszystkie dyżury z tego miesiąca są już w kalendarzu.',
@@ -69,7 +71,7 @@ export const pl = {
   'transfer.intro':
     'Grafik na telefonie i na laptopie ma osobną pamięć. Aby mieć te same dyżury na obu, zapisz tu ich listę do pliku, prześlij go na drugie urządzenie (np. e-mailem lub przez AirDrop) i tam wczytaj.',
   'transfer.scope':
-    'Plik zawiera tylko listę dyżurów (nazwy, godziny, kolory, przypomnienia), bez zaplanowanych dni. Nic nie trafia do kalendarza: do tego służy „Dodaj do kalendarza” w zakładce Grafik.',
+    'Plik zawiera tylko listę dyżurów (nazwy, godziny, kolory, przypomnienia), bez zaplanowanych dni. Nic nie trafia do kalendarza: do tego służy „Plik do kalendarza” w zakładce Grafik.',
   'transfer.save': 'Zapisz listę dyżurów',
   'transfer.load': 'Wczytaj listę dyżurów',
   'transfer.fileName': 'grafik-dyzury-{date}',
@@ -104,6 +106,8 @@ export const pl = {
   'field.end': 'Koniec',
   'field.reminder': 'Przypomnienie',
   'field.location': 'Miejsce (opcjonalnie)',
+  'field.hour': 'Godzina',
+  'field.minute': 'Minuty',
   'field.nextDay': 'następnego dnia',
   'field.duration': 'Czas trwania: {n}',
   'field.required': 'To pole jest wymagane',
@@ -117,7 +121,7 @@ export const pl = {
   'settings.language': 'Język',
   'settings.howTitle': 'Jak to działa',
   'settings.how1':
-    'Zdefiniuj swoje dyżury, zaznacz dni w grafiku i stuknij „Dodaj do kalendarza”. Aplikacja tworzy plik kalendarza (.ics), który importujesz jednym stuknięciem.',
+    'Zdefiniuj swoje dyżury i zaznacz dni w grafiku. Aplikacja przygotuje z nich plik do kalendarza (.ics), który dodasz do Kalendarza jednym stuknięciem. Sama aplikacja niczego do kalendarza nie wpisuje.',
   'settings.how2':
     'Aplikacja nigdy nie prosi o login do konta Apple ani Google i nie przechowuje żadnych haseł.',
   'settings.how3':

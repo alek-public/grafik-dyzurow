@@ -5,6 +5,7 @@ import { endsNextDay, isValidTime, nominalDurationMinutes } from '../domain/time
 import type { ShiftTemplate } from '../domain/types';
 import { useI18n, type I18n } from '../i18n';
 import { useAppState } from '../state';
+import { TimeField } from './TimeField';
 
 function formatDuration(minutes: number): string {
   const h = Math.floor(minutes / 60);
@@ -201,28 +202,8 @@ function TemplateForm({
       </fieldset>
 
       <div className="row">
-        <label className="field">
-          <span>{t('field.start')}</span>
-          <input
-            type="time"
-            value={draft.start}
-            onChange={(e) => set('start', e.target.value)}
-            aria-invalid={submitted && errors.start}
-            required
-          />
-          {submitted && errors.start && <small className="error">{t('field.invalidTime')}</small>}
-        </label>
-        <label className="field">
-          <span>{t('field.end')}</span>
-          <input
-            type="time"
-            value={draft.end}
-            onChange={(e) => set('end', e.target.value)}
-            aria-invalid={submitted && errors.end}
-            required
-          />
-          {submitted && errors.end && <small className="error">{t('field.invalidTime')}</small>}
-        </label>
+        <TimeField label={t('field.start')} value={draft.start} onChange={(v) => set('start', v)} />
+        <TimeField label={t('field.end')} value={draft.end} onChange={(v) => set('end', v)} />
       </div>
       {timesValid && (
         <p className="hint">

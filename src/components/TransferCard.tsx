@@ -20,7 +20,7 @@ type Status = { kind: 'error' | 'success'; text: string } | null;
 
 /**
  * Moves shift definitions between devices through a .json file. Deliberately kept in Settings
- * and worded apart from "Add to calendar" (.ics), which is the everyday action.
+ * and worded apart from the calendar file (.ics), which is the everyday action.
  */
 export function TransferCard() {
   const { t, plural } = useI18n();

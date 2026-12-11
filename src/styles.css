@@ -575,6 +575,18 @@ select:focus-visible {
   margin-bottom: 4px;
 }
 
+.time-field {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.time-field select {
+  flex: 1 1 0;
+  min-width: 64px;
+  font-variant-numeric: tabular-nums;
+}
+
 .field small {
   color: var(--muted);
   font-size: 0.8rem;
