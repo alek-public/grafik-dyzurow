@@ -21,7 +21,8 @@ export const pl = {
   'summary.hours': '{n} h',
 
   'export.title': 'Plik do kalendarza',
-  'export.scopeNew': 'Nowo dodane ({n})',
+  'export.monthLabel': 'Plik obejmie dyżury z miesiąca: {month}',
+  'export.scopeNew': 'Nowe ({n})',
   'export.scopeAll': 'Wszystkie ({n})',
   'export.buttonOpen': 'Otwórz plik do kalendarza',
   'export.buttonShare': 'Udostępnij plik do kalendarza',

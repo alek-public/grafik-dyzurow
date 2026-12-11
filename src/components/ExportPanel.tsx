@@ -36,8 +36,12 @@ export function ExportPanel({
   templates: Map<string, ShiftTemplate>;
   month: string;
 }) {
-  const { t, plural } = useI18n();
+  const { t, plural, locale } = useI18n();
   const { state, dispatch } = useAppState();
+  const [year, monthNumber] = month.split('-').map(Number);
+  const monthTitle = new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric' }).format(
+    new Date(year, monthNumber - 1, 1),
+  );
   const [scope, setScope] = useState<Scope>('new');
   const [error, setError] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -98,7 +102,10 @@ export function ExportPanel({
         <p className="hint">{t('export.empty')}</p>
       ) : (
         <>
-          <div className="segmented" role="radiogroup">
+          <p className="export-month" id="export-month">
+            {t('export.monthLabel', { month: monthTitle })}
+          </p>
+          <div className="segmented" role="radiogroup" aria-labelledby="export-month">
             {(['new', 'all'] as Scope[]).map((s) => (
               <button
                 key={s}

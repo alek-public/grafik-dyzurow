@@ -34,7 +34,7 @@ only provider for now, with three ways to deliver the file:
 - **download** (desktop default): a regular download; opening the file imports it.
 
 A file can't tell the app whether the import worked, so the app asks the user to confirm. It then
-marks those shifts ✓, and "Newly added" (Nowo dodane) exports skip them.
+marks those shifts ✓, and "New" (Nowe) exports skip them. Exports cover the month on screen.
 
 A future `GoogleCalendarProvider` can write directly (`directWrite`, `update`, `remove`) and
 return `{ kind: 'written' }`.
