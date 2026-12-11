@@ -14,8 +14,10 @@ npm run build      # production build in dist/
 npm run preview    # serve dist/ with the service worker active
 ```
 
-Deploy `dist/` to any static HTTPS host (GitHub Pages, Netlify, Cloudflare Pages). The build
-uses relative paths, so a sub-path such as `/repo/` works.
+Every push to `main` runs the tests and deploys to GitHub Pages
+(`.github/workflows/pages.yml`): https://alek-public.github.io/grafik-dyzurow/. The repository's
+Settings → Pages → Source must be set to "GitHub Actions". The build uses relative paths, so it
+also works on any other static HTTPS host and under any sub-path.
 
 ## How events reach the calendar
 
