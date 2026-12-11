@@ -24,13 +24,13 @@ also works on any other static HTTPS host and under any sub-path.
 `src/calendar/` holds a provider-neutral `CalendarProvider` interface. `IcsFileProvider` is the
 only provider for now, with three ways to deliver the file:
 
-- **open** (default in an iPhone Safari tab): the file goes into the `ics-export` cache and the
-  app navigates to `export/<name>.ics`. The service worker serves it as `text/calendar`, so
-  Safari shows its "Add All" preview.
-- **share** (default in the iPhone Home Screen app): the system share sheet, with the file
-  attached. The share sheet has no Calendar option, so the hint suggests emailing the file to
-  yourself, or using Safari. The Home Screen app never navigates to the file because it has no
-  back button.
+- **open** (default in an iPhone Safari tab): the app navigates to the file as a `blob:` URL
+  with type `text/calendar`, and Safari shows its "Add All" preview. Don't serve the file from
+  a service-worker URL: iOS downloads it again outside the service worker and gets a 404.
+- **share** (default in the iPhone Home Screen app and other iOS browsers): the system share
+  sheet, with the file attached. The share sheet has no Calendar option, so the hint suggests
+  emailing the file to yourself, or using Safari. The Home Screen app never navigates to the
+  file because it has no back button.
 - **download** (desktop default): a regular download; opening the file imports it.
 
 A file can't tell the app whether the import worked, so the app asks the user to confirm. It then

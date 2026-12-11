@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test pliku kalendarza</title>
+<style>
+  body { font: 17px -apple-system, system-ui, sans-serif; margin: 16px; max-width: 30em; }
+  button { display: block; width: 100%; min-height: 48px; margin: 10px 0; font: inherit; }
+  small { color: #555; }
+</style>
+</head>
+<body>
+<h1>Test pliku kalendarza</h1>
+<p>Każdy przycisk dodaje jedno testowe wydarzenie jutro o 10:00 („Test A”, „Test B”…). Sprawdź, który otwiera „Dodaj wszystkie”, potem usuń testowe wydarzenia z Kalendarza.</p>
+<button data-v="A">A: blob, ta sama karta</button>
+<button data-v="B">B: data:, ta sama karta</button>
+<button data-v="C">C: blob, pobieranie</button>
+<button data-v="D">D: udostępnij</button>
+<p><small id="env"></small></p>
+<script>
+  const pad = (n) => String(n).padStart(2, '0');
+  const d = new Date(Date.now() + 864e5);
+  const day = `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}`;
+  const ics = (v) => [
+    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Grafik Dyzurow//Test//PL', 'METHOD:PUBLISH',
+    'BEGIN:VEVENT', `UID:test-${v}-${Date.now()}@grafik-zmian`, `DTSTAMP:${day}T090000Z`,
+    `DTSTART:${day}T100000`, `DTEND:${day}T110000`, `SUMMARY:Test ${v}`,
+    'END:VEVENT', 'END:VCALENDAR', '',
+  ].join('\r\n');
+  const TYPE = 'text/calendar;charset=utf-8';
+  const run = {
+    A: (t) => { location.href = URL.createObjectURL(new Blob([t], { type: TYPE })); },
+    B: (t) => { location.href = 'data:' + TYPE + ',' + encodeURIComponent(t); },
+    C: (t) => {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([t], { type: TYPE }));
+      a.download = 'test-c.ics';
+      document.body.append(a); a.click(); a.remove();
+    },
+    D: (t) => navigator.share({ files: [new File([t], 'test-d.ics', { type: 'text/calendar' })], title: 'Test D' })
+      .catch((e) => alert(e.name + ': ' + e.message)),
+  };
+  document.querySelectorAll('button').forEach((b) =>
+    b.addEventListener('click', () => { try { run[b.dataset.v](ics(b.dataset.v)); } catch (e) { alert(e.name + ': ' + e.message); } }));
+  const standalone = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+  document.getElementById('env').textContent =
+    (standalone ? 'Tryb: aplikacja z ekranu początkowego' : 'Tryb: karta przeglądarki') + ' · ' + navigator.userAgent;
+</script>
+</body>
+</html>

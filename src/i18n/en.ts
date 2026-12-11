@@ -34,8 +34,8 @@ export const en: Dictionary = {
   'export.empty': 'Plan some shifts to add them to your calendar.',
   'export.hintOpen': 'Safari will show the events: tap “Add All” and choose a calendar.',
   'export.hintShare':
-    'A Home Screen app can’t add the file to Calendar directly. Email it to yourself and open it in Mail, or open the app in Safari, where it takes one tap.',
-  'export.hintDownloadIos': 'Tap the download arrow in Safari’s toolbar and open the file to add the events.',
+    'From here the file can’t go straight to Calendar. Email it to yourself (Share → Mail) and tap the attachment, or open the app in Safari, where it takes one tap.',
+  'export.hintDownloadIos': 'The download goes to the Files app, which can’t add it to Calendar. Open the app in Safari, where it takes one tap.',
   'export.hintDesktop':
     'Open the downloaded file and Apple Calendar or Outlook will import the events. In Google Calendar use Settings → Import.',
   'export.duplicates': 'Shifts marked ✓ are already in your calendar. Adding them again creates duplicates.',

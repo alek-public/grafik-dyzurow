@@ -29,16 +29,6 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,ico,webmanifest}'],
-        // Generated .ics files are put into this cache by the app and served from a real URL,
-        // so Safari on iOS sees a normal text/calendar response and offers "Add All".
-        navigateFallbackDenylist: [/\/export\/[^/]+\.ics$/],
-        runtimeCaching: [
-          {
-            urlPattern: ({ url }) => /\/export\/[^/]+\.ics$/.test(url.pathname),
-            handler: 'CacheOnly',
-            options: { cacheName: 'ics-export' },
-          },
-        ],
       },
     }),
   ],

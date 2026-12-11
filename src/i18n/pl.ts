@@ -33,8 +33,8 @@ export const pl = {
   'export.empty': 'Zaplanuj dyżury, aby dodać je do kalendarza.',
   'export.hintOpen': 'Safari pokaże listę wydarzeń: stuknij „Dodaj wszystkie” i wybierz kalendarz.',
   'export.hintShare':
-    'Aplikacja z ekranu początkowego nie może dodać pliku prosto do Kalendarza. Wyślij go sobie e-mailem i otwórz w Mail albo otwórz Grafik w Safari, gdzie wystarczy jedno stuknięcie.',
-  'export.hintDownloadIos': 'Stuknij strzałkę pobierania w pasku Safari i otwórz plik, aby dodać wydarzenia.',
+    'Tutaj plik nie trafi prosto do Kalendarza. Wyślij go sobie e-mailem (Udostępnij → Mail) i stuknij załącznik albo otwórz Grafik w Safari, gdzie wystarczy jedno stuknięcie.',
+  'export.hintDownloadIos': 'Pobrany plik trafi do aplikacji Pliki, która nie doda go do Kalendarza. Otwórz Grafik w Safari, gdzie wystarczy jedno stuknięcie.',
   'export.hintDesktop':
     'Otwórz pobrany plik, a Kalendarz Apple lub Outlook zaimportuje wydarzenia. W Kalendarzu Google użyj opcji Ustawienia → Importuj.',
   'export.duplicates': 'Dyżury oznaczone ✓ są już w kalendarzu. Ponowne dodanie utworzy duplikaty.',
