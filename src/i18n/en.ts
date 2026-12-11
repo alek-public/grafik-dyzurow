@@ -22,8 +22,8 @@ export const en: Dictionary = {
   'summary.hours': '{n} h',
 
   'export.title': 'Calendar file',
-  'export.scopeNew': 'New ({n})',
-  'export.scopeAll': 'Whole month ({n})',
+  'export.scopeNew': 'Newly added ({n})',
+  'export.scopeAll': 'All ({n})',
   'export.buttonOpen': 'Open calendar file',
   'export.buttonShare': 'Share calendar file',
   'export.buttonDownload': 'Download calendar file',
