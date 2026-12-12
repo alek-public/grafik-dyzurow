@@ -40,7 +40,7 @@ export const pl = {
     'Otwórz pobrany plik, a Kalendarz Apple lub Outlook zaimportuje wydarzenia. W Kalendarzu Google użyj opcji Ustawienia → Importuj.',
   'export.duplicates': 'Dyżury oznaczone ✓ są już w kalendarzu. Ponowne dodanie utworzy duplikaty.',
   'export.error': 'Nie udało się przygotować pliku. Spróbuj „Pobierz plik .ics”.',
-  'export.fileName': 'grafik-{month}',
+  'export.fileName': 'kalendarz-{month}',
 
   'pending.question': 'Czy dyżury zostały dodane do kalendarza?',
   'pending.detail': 'Oznaczymy je jako dodane, żeby nie dodać ich drugi raz.',
@@ -76,7 +76,7 @@ export const pl = {
     'Plik zawiera tylko listę dyżurów (nazwy, godziny, kolory, przypomnienia), bez zaplanowanych dni: te przeniesiesz niżej. Nic nie trafia do kalendarza: do tego służy „Plik do kalendarza” w zakładce Grafik.',
   'transfer.save': 'Zapisz listę dyżurów',
   'transfer.load': 'Wczytaj listę dyżurów',
-  'transfer.fileName': 'grafik-dyzury-{date}',
+  'transfer.fileName': 'lista-dyzurow-{date}',
   'transfer.saveError': 'Nie udało się zapisać pliku.',
   'transfer.previewLabel': 'Podgląd wczytywania',
   'transfer.preview': 'W pliku: {shifts}',
