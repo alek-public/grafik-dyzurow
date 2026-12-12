@@ -17,7 +17,18 @@ export interface TransferFile {
   shifts: ShiftTemplate[];
 }
 
-export type TransferErrorCode = 'notShiftsFile' | 'calendarFile' | 'newerVersion' | 'damaged' | 'empty';
+export type TransferErrorCode =
+  | 'notShiftsFile'
+  | 'notScheduleFile'
+  | 'scheduleFile'
+  | 'shiftsFile'
+  | 'calendarFile'
+  | 'newerVersion'
+  | 'damaged'
+  | 'empty';
+
+/** The schedule file's format id, so each loader can say "that's the other kind of file". */
+export const SCHEDULE_FORMAT = 'grafik-zmian/schedule';
 
 export class TransferError extends Error {
   constructor(readonly code: TransferErrorCode) {
@@ -44,11 +55,16 @@ export function serializeTemplates(templates: ShiftTemplate[], now = new Date())
   return JSON.stringify(file, null, 2) + '\n';
 }
 
-function isObject(value: unknown): value is Record<string, unknown> {
+/** A file format version: a whole number from 1 up. */
+export function isValidVersion(value: unknown): value is number {
+  return typeof value === 'number' && Number.isInteger(value) && value >= 1;
+}
+
+export function isObject(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
-function parseTemplate(value: unknown): ShiftTemplate | null {
+export function parseTemplate(value: unknown): ShiftTemplate | null {
   if (!isObject(value)) return null;
   const { id, name, code, color, start, end, reminderMinutes, location } = value;
   if (typeof name !== 'string' || !name.trim()) return null;
@@ -84,8 +100,10 @@ export function parseTransfer(text: string): ShiftTemplate[] {
   } catch {
     throw new TransferError('notShiftsFile');
   }
+  if (isObject(data) && data.format === SCHEDULE_FORMAT) throw new TransferError('scheduleFile');
   if (!isObject(data) || data.format !== TRANSFER_FORMAT) throw new TransferError('notShiftsFile');
-  if (typeof data.version !== 'number' || data.version > TRANSFER_VERSION) throw new TransferError('newerVersion');
+  if (!isValidVersion(data.version)) throw new TransferError('damaged');
+  if (data.version > TRANSFER_VERSION) throw new TransferError('newerVersion');
   if (!Array.isArray(data.shifts)) throw new TransferError('damaged');
   const templates = data.shifts.map(parseTemplate);
   if (templates.some((t) => t === null)) throw new TransferError('damaged');
@@ -121,7 +139,7 @@ function sameContent(a: ShiftTemplate, b: ShiftTemplate): boolean {
 
 /** An id not in `used`: the given one, or it with the first free numeric suffix. Deterministic,
  * so the preview and the reducer agree. */
-function freeId(id: string, used: Set<string>): string {
+export function freeId(id: string, used: Set<string>): string {
   if (!used.has(id)) return id;
   let n = 2;
   while (used.has(`${id}-${n}`)) n++;

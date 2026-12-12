@@ -1,5 +1,6 @@
 import { LANGS, useI18n } from '../i18n';
 import { useAppState } from '../state';
+import { ScheduleTransferCard } from './ScheduleTransferCard';
 import { TransferCard } from './TransferCard';
 
 export function SettingsView() {
@@ -37,6 +38,7 @@ export function SettingsView() {
       </section>
 
       <TransferCard />
+      <ScheduleTransferCard />
 
       <section className="card">
         <h3>{t('settings.data')}</h3>

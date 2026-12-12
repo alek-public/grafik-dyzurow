@@ -36,6 +36,11 @@ export interface Assignment {
    * longer matches the template, the calendar event is out of date. Missing in older data.
    */
   exportedSignature?: string | null;
+  /**
+   * The calendar UID base when it isn't `id`: a day moved from another device keeps the UID its
+   * events got there (that device's shift id differs), so re-exporting updates them in place.
+   */
+  calendarUid?: string;
 }
 
 /** An export handed to the calendar app that the user has not yet confirmed. */

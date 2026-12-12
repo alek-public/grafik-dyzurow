@@ -19,7 +19,7 @@ export function assignmentId(date: string, templateId: string): string {
 export function assignmentToEvent(assignment: Assignment, template: ShiftTemplate): CalendarEvent {
   const { start, end } = shiftInterval(assignment.date, template.start, template.end);
   return {
-    uid: `${assignment.id}@grafik-zmian`,
+    uid: `${assignment.calendarUid ?? assignment.id}@grafik-zmian`,
     title: template.name,
     start,
     end,

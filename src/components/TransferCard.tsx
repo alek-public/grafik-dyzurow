@@ -52,20 +52,7 @@ export function TransferCard() {
   async function save() {
     setStatus(null);
     const fileName = `${t('transfer.fileName', { date: todayKey() })}.json`;
-    const json = serializeTemplates(state.templates);
-    try {
-      // On iPhone the share sheet offers Save to Files, AirDrop and Mail; downloads are unreliable
-      // in a Home Screen app.
-      if (isIOS() && canShareFile(fileName, TRANSFER_MIME)) {
-        await shareFile(fileName, json, TRANSFER_MIME, t('transfer.title'));
-        return;
-      }
-    } catch {
-      // Sharing failed for a reason other than the user closing the sheet: download instead.
-    }
-    try {
-      downloadFile(fileName, json, TRANSFER_MIME);
-    } catch {
+    if (!(await saveJsonFile(fileName, serializeTemplates(state.templates), t('transfer.title')))) {
       setStatus({ kind: 'error', text: t('transfer.saveError') });
     }
   }
@@ -189,7 +176,26 @@ export function TransferCard() {
   );
 }
 
-function ShiftLine({ tp, className }: { tp: ShiftTemplate; className?: string }) {
+/** Shares the file on iPhone (Save to Files, AirDrop, Mail), downloads it elsewhere. False if both failed. */
+export async function saveJsonFile(fileName: string, json: string, title: string): Promise<boolean> {
+  try {
+    // Downloads are unreliable in a Home Screen app on iPhone.
+    if (isIOS() && canShareFile(fileName, TRANSFER_MIME)) {
+      await shareFile(fileName, json, TRANSFER_MIME, title);
+      return true;
+    }
+  } catch {
+    // Sharing failed for a reason other than the user closing the sheet: download instead.
+  }
+  try {
+    downloadFile(fileName, json, TRANSFER_MIME);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export function ShiftLine({ tp, className }: { tp: ShiftTemplate; className?: string }) {
   return (
     <span className={`transfer-shift ${className ?? ''}`}>
       <span className="chip-code" style={{ background: tp.color, color: textColorOn(tp.color) }}>

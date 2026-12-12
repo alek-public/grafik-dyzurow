@@ -17,6 +17,7 @@ export const pl = {
   'day.stale': 'w kalendarzu, ale nieaktualny: dyżur został zmieniony po dodaniu',
 
   shifts: { one: '{n} dyżur', few: '{n} dyżury', many: '{n} dyżurów', other: '{n} dyżuru' },
+  days: { one: '{n} dzień', few: '{n} dni', many: '{n} dni', other: '{n} dnia' },
   'summary.empty': 'Brak dyżurów w tym miesiącu.',
   'summary.hours': '{n} h',
 
@@ -72,7 +73,7 @@ export const pl = {
   'transfer.intro':
     'Grafik na telefonie i na laptopie ma osobną pamięć. Aby mieć te same dyżury na obu, zapisz tu ich listę do pliku, prześlij go na drugie urządzenie (np. e-mailem lub przez AirDrop) i tam wczytaj.',
   'transfer.scope':
-    'Plik zawiera tylko listę dyżurów (nazwy, godziny, kolory, przypomnienia), bez zaplanowanych dni. Nic nie trafia do kalendarza: do tego służy „Plik do kalendarza” w zakładce Grafik.',
+    'Plik zawiera tylko listę dyżurów (nazwy, godziny, kolory, przypomnienia), bez zaplanowanych dni: te przeniesiesz niżej. Nic nie trafia do kalendarza: do tego służy „Plik do kalendarza” w zakładce Grafik.',
   'transfer.save': 'Zapisz listę dyżurów',
   'transfer.load': 'Wczytaj listę dyżurów',
   'transfer.fileName': 'grafik-dyzury-{date}',
@@ -92,11 +93,37 @@ export const pl = {
   'transfer.confirm': 'Wczytaj',
   'transfer.done': 'Wczytano. Dodane: {added}, zastąpione: {updated}, usunięte: {removed}.',
   'transfer.error.notShiftsFile': 'To nie jest lista dyżurów zapisana w Grafiku Dyżurów.',
+  'transfer.error.notScheduleFile': 'To nie jest grafik zapisany w Grafiku Dyżurów.',
+  'transfer.error.scheduleFile': 'To jest plik z grafikiem. Wczytaj go niżej, przyciskiem „Wczytaj grafik”.',
+  'transfer.error.shiftsFile': 'To jest lista dyżurów. Wczytaj ją wyżej, przyciskiem „Wczytaj listę dyżurów”.',
   'transfer.error.calendarFile':
     'To plik kalendarza (.ics). Tu wczytasz tylko listę dyżurów (.json), zapisaną przyciskiem „Zapisz listę dyżurów”.',
   'transfer.error.newerVersion': 'Ten plik pochodzi z nowszej wersji aplikacji. Odśwież aplikację i spróbuj ponownie.',
   'transfer.error.damaged': 'Plik jest uszkodzony lub niepełny.',
   'transfer.error.empty': 'Plik nie zawiera żadnych dyżurów.',
+  'schedule.title': 'Przenieś grafik na inne urządzenie',
+  'schedule.intro':
+    'Plik zawiera zaplanowane dni ze wszystkich miesięcy i dyżury, których używają. Na drugim urządzeniu te dni będą wyglądać tak jak w pliku. Nic nie trafia do kalendarza.',
+  'schedule.save': 'Zapisz grafik',
+  'schedule.load': 'Wczytaj grafik',
+  'schedule.fileName': 'grafik-{date}',
+  'schedule.preview': 'W pliku: {days}, od {from} do {to}',
+  'schedule.added': 'Nowe dni: {n}',
+  'schedule.changed': 'Dni, które zmienią się na takie jak w pliku: {n}',
+  'schedule.unchanged': 'Dni już takie same: {n}',
+  'schedule.stamps': 'Dni, które zostaną oznaczone jako dodane do kalendarza (✓): {n}',
+  'schedule.addedShifts': 'Do listy dyżurów zostaną dodane:',
+  'schedule.differing': 'Te dyżury są tu inne niż w pliku. Dni dostaną wersję z tego urządzenia:',
+  'schedule.replacedExported':
+    'Część zastępowanych dni jest już w kalendarzu (dni: {n}). Te wydarzenia trzeba z niego usunąć ręcznie.',
+  'schedule.becomeStale':
+    'Część dni z tymi dyżurami jest już w kalendarzu w wersji z pliku (dni: {n}). Zostaną oznaczone jako nieaktualne (!).',
+  'schedule.missing': 'Dni zaplanowane tylko na tym urządzeniu: {n}',
+  'schedule.removeMissing': 'Usuń je, aby grafik był taki sam jak w pliku',
+  'schedule.keepNote': 'Pozostałe dni na tym urządzeniu zostają bez zmian.',
+  'schedule.nothingToDo': 'Grafik na tym urządzeniu jest już taki sam jak w pliku.',
+  'schedule.done': 'Wczytano. Nowe dni: {added}, zmienione: {changed}, usunięte: {removed}.',
+  'schedule.doneStamps': 'Oznaczone jako dodane do kalendarza: {n}.',
   'transfer.error.read': 'Nie udało się odczytać pliku.',
 
   'field.name': 'Nazwa',

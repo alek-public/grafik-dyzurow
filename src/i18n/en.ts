@@ -18,6 +18,7 @@ export const en: Dictionary = {
   'day.stale': 'in calendar but out of date: the shift was edited after adding',
 
   shifts: { one: '{n} shift', other: '{n} shifts' },
+  days: { one: '{n} day', other: '{n} days' },
   'summary.empty': 'No shifts this month.',
   'summary.hours': '{n} h',
 
@@ -73,7 +74,7 @@ export const en: Dictionary = {
   'transfer.intro':
     'The app on your phone and on your laptop keep separate storage. To have the same shifts on both, save them to a file here, send it to the other device (e.g. by email or AirDrop) and load it there.',
   'transfer.scope':
-    'The file holds only your shift definitions (names, times, colours, reminders), not your planned days. Nothing goes to your calendar: that’s what “Calendar file” on the Schedule tab is for.',
+    'The file holds only your shift definitions (names, times, colours, reminders), not your planned days: move those below. Nothing goes to your calendar: that’s what “Calendar file” on the Schedule tab is for.',
   'transfer.save': 'Save shift list',
   'transfer.load': 'Load shift list',
   'transfer.fileName': 'shift-planner-shifts-{date}',
@@ -93,11 +94,37 @@ export const en: Dictionary = {
   'transfer.confirm': 'Load',
   'transfer.done': 'Loaded. Added: {added}, replaced: {updated}, deleted: {removed}.',
   'transfer.error.notShiftsFile': 'This isn’t a shift list saved by Shift Planner.',
+  'transfer.error.notScheduleFile': 'This isn’t a schedule saved by Shift Planner.',
+  'transfer.error.scheduleFile': 'This is a schedule file. Load it below, with “Load schedule”.',
+  'transfer.error.shiftsFile': 'This is a shift list. Load it above, with “Load shift list”.',
   'transfer.error.calendarFile':
     'This is a calendar file (.ics). Here you can only load a shift list (.json) saved with “Save shift list”.',
   'transfer.error.newerVersion': 'This file comes from a newer version of the app. Reload the app and try again.',
   'transfer.error.damaged': 'The file is damaged or incomplete.',
   'transfer.error.empty': 'The file contains no shifts.',
+  'schedule.title': 'Move the schedule to another device',
+  'schedule.intro':
+    'The file holds your planned days from all months and the shifts they use. On the other device those days will look exactly as in the file. Nothing goes to your calendar.',
+  'schedule.save': 'Save schedule',
+  'schedule.load': 'Load schedule',
+  'schedule.fileName': 'shift-planner-schedule-{date}',
+  'schedule.preview': 'In the file: {days}, from {from} to {to}',
+  'schedule.added': 'New days: {n}',
+  'schedule.changed': 'Days that will change to match the file: {n}',
+  'schedule.unchanged': 'Days already the same: {n}',
+  'schedule.stamps': 'Days that will be marked as in your calendar (✓): {n}',
+  'schedule.addedShifts': 'Will be added to your shift list:',
+  'schedule.differing': 'These shifts differ here from the file. The days will use this device’s version:',
+  'schedule.replacedExported':
+    'Some of the days being replaced are already in your calendar (days: {n}). Delete those events there by hand.',
+  'schedule.becomeStale':
+    'Some days with these shifts are already in your calendar in the file’s version (days: {n}). They will be marked out of date (!).',
+  'schedule.missing': 'Days planned only on this device: {n}',
+  'schedule.removeMissing': 'Delete them so the schedule matches the file',
+  'schedule.keepNote': 'Your other days on this device stay as they are.',
+  'schedule.nothingToDo': 'The schedule on this device already matches the file.',
+  'schedule.done': 'Loaded. New days: {added}, changed: {changed}, deleted: {removed}.',
+  'schedule.doneStamps': 'Marked as in your calendar: {n}.',
   'transfer.error.read': 'Couldn’t read the file.',
 
   'field.name': 'Name',

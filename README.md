@@ -53,8 +53,18 @@ device are kept unless the user ticks "delete them" for an exact copy. That box 
 only when none of them has planned days. A preview shows each replacement as before → after
 and warns about planned days that would be cleared, before anything changes.
 
-This is deliberately kept apart from the calendar export: it lives in Settings, uses `.json` and
-"shift list" wording, and an `.ics` file picked by mistake gets its own error message.
+Settings → "Move the schedule to another device" does the same for the planned days, in the
+`grafik-zmian/schedule` format (`src/domain/scheduleTransfer.ts`). Days name their shift by code,
+and the file carries the shifts it uses. On load:
+
+- Each date in the file ends up exactly as in the file; other dates stay unless the user ticks
+  "delete them" for an exact copy (unticked by default).
+- Shifts are matched by code and never changed: a shift that differs from the file is listed,
+  and the days use this device's version. A shift this device lacks is added.
+- The "in the calendar" (✓) stamp travels with each day; when both devices have one, the newer wins.
+
+Both transfers are deliberately kept apart from the calendar export: they live in Settings, use
+`.json`, and a file of the wrong kind (`.ics`, or the other transfer's file) gets its own error message.
 
 ## Polish wording
 

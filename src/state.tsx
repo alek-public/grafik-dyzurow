@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useReducer, useState, type ReactNode } from 'react';
 import { assignmentId, eventSignature } from './domain/events';
+import { planScheduleImport, type ScheduleData } from './domain/scheduleTransfer';
 import { planImport } from './domain/transfer';
 import type { AppData, ShiftTemplate } from './domain/types';
 import type { Lang } from './i18n';
@@ -10,6 +11,8 @@ export type Action =
   | { type: 'template/delete'; id: string }
   /** Merges templates from a shifts file; removeMissing also deletes local ones not in it. */
   | { type: 'template/import'; templates: ShiftTemplate[]; removeMissing: boolean }
+  /** Merges a schedule file; removeMissing also clears dates the file doesn't have. */
+  | { type: 'schedule/import'; file: ScheduleData; removeMissing: boolean }
   | { type: 'assignment/toggle'; date: string; templateId: string }
   | { type: 'assignment/clearDay'; date: string }
   | { type: 'export/start'; assignmentIds: string[] }
@@ -41,6 +44,15 @@ export function reducer(state: AppData, action: Action): AppData {
         ...state,
         templates: plan.templates.filter((t) => !removed.has(t.id)),
         assignments: state.assignments.filter((a) => !removed.has(a.templateId)),
+      };
+    }
+    case 'schedule/import': {
+      const plan = planScheduleImport(state.templates, state.assignments, action.file);
+      const removed = new Set(action.removeMissing ? plan.missing : []);
+      return {
+        ...state,
+        templates: plan.templates,
+        assignments: plan.assignments.filter((a) => !removed.has(a)),
       };
     }
     case 'assignment/toggle': {
