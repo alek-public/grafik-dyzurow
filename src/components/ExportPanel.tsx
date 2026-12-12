@@ -59,15 +59,17 @@ export function ExportPanel({
     const events = selected
       .map((a) => assignmentToEvent(a, templates.get(a.templateId)!))
       .sort((x, y) => x.start.getTime() - y.start.getTime());
-    // Recorded before handing off: opening the file may navigate away from the app.
+    // Recorded before handing off: opening the file may navigate away from the app. An earlier
+    // unconfirmed export is merged in, so a cancelled attempt puts that one back, not nothing.
+    const previous = state.pendingExport;
     dispatch({ type: 'export/start', assignmentIds: selected.map((a) => a.id) });
     try {
       const result = await new IcsFileProvider(delivery).addEvents(events, {
         name: t('export.fileName', { month }),
       });
-      if (result.kind === 'cancelled') dispatch({ type: 'export/dismiss' });
+      if (result.kind === 'cancelled') dispatch({ type: 'export/restore', pending: previous });
     } catch {
-      dispatch({ type: 'export/dismiss' });
+      dispatch({ type: 'export/restore', pending: previous });
       setError(true);
     } finally {
       setBusy(false);

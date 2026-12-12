@@ -69,4 +69,27 @@ describe('reducer', () => {
     s = reducer(s, { type: 'export/confirm' });
     expect(isStale(s.assignments[0], s.templates[0])).toBe(true);
   });
+
+  it('confirms with the event UID the file had, even if a schedule load changed it', () => {
+    let s = reducer(base, { type: 'assignment/toggle', date: '2026-12-11', templateId: 't1' });
+    s = reducer(s, { type: 'export/start', assignmentIds: ['2026-12-11_t1'] });
+    // A schedule from another device, loaded before confirming, brings that device's UID.
+    s = {
+      ...s,
+      assignments: s.assignments.map((a) => ({ ...a, calendarUid: '2026-12-11_other', exportedAt: '2026-12-01T00:00:00Z' })),
+    };
+    s = reducer(s, { type: 'export/confirm' });
+    expect(s.assignments[0].calendarUid).toBeUndefined();
+    expect(s.assignments[0].exportedAt).not.toBe('2026-12-01T00:00:00Z');
+  });
+
+  it('a cancelled export puts back the earlier unconfirmed one', () => {
+    let s = reducer(base, { type: 'assignment/toggle', date: '2026-12-11', templateId: 't1' });
+    s = reducer(s, { type: 'assignment/toggle', date: '2026-12-12', templateId: 't1' });
+    s = reducer(s, { type: 'export/start', assignmentIds: ['2026-12-11_t1'] });
+    const previous = s.pendingExport;
+    s = reducer(s, { type: 'export/start', assignmentIds: ['2026-12-12_t1'] });
+    s = reducer(s, { type: 'export/restore', pending: previous });
+    expect(s.pendingExport?.assignmentIds).toEqual(['2026-12-11_t1']);
+  });
 });

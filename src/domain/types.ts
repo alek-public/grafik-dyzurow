@@ -52,6 +52,11 @@ export interface PendingExport {
    * stamps these, so a shift edited before confirmation still shows as stale. Missing in older data.
    */
   signatures?: Record<string, string>;
+  /**
+   * Each assignment's calendar UID base at hand-off (see Assignment.calendarUid): a schedule
+   * loaded before confirming may change it, but the file named its events with this one.
+   */
+  uids?: Record<string, string>;
 }
 
 export interface AppData {

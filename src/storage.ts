@@ -6,13 +6,21 @@ import type { Lang } from './i18n';
 const DATA_KEY = 'grafik-zmian:data';
 const LANG_KEY = 'grafik-zmian:lang';
 
+// Storage can throw (Safari with all cookies blocked): the language then lasts for this visit only.
 export function loadLang(): Lang {
-  const stored = localStorage.getItem(LANG_KEY);
-  return stored === 'en' ? 'en' : 'pl';
+  try {
+    return localStorage.getItem(LANG_KEY) === 'en' ? 'en' : 'pl';
+  } catch {
+    return 'pl';
+  }
 }
 
 export function saveLang(lang: Lang): void {
-  localStorage.setItem(LANG_KEY, lang);
+  try {
+    localStorage.setItem(LANG_KEY, lang);
+  } catch {
+    // Not saved; the app keeps the language in memory.
+  }
 }
 
 export function initialData(lang: Lang): AppData {

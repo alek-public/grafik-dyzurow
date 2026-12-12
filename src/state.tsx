@@ -2,7 +2,7 @@ import { createContext, useContext, useEffect, useReducer, useState, type ReactN
 import { assignmentId, eventSignature } from './domain/events';
 import { planScheduleImport, type ScheduleData } from './domain/scheduleTransfer';
 import { planImport } from './domain/transfer';
-import type { AppData, ShiftTemplate } from './domain/types';
+import type { AppData, PendingExport, ShiftTemplate } from './domain/types';
 import type { Lang } from './i18n';
 import { initialData, loadData, saveData } from './storage';
 
@@ -18,6 +18,8 @@ export type Action =
   | { type: 'export/start'; assignmentIds: string[] }
   | { type: 'export/confirm' }
   | { type: 'export/dismiss' }
+  /** Puts back the pending export from before a hand-off that was cancelled or failed. */
+  | { type: 'export/restore'; pending: PendingExport | null }
   | { type: 'reset'; lang: Lang };
 
 export function reducer(state: AppData, action: Action): AppData {
@@ -75,10 +77,13 @@ export function reducer(state: AppData, action: Action): AppData {
       const ids = new Set([...(state.pendingExport?.assignmentIds ?? []), ...action.assignmentIds]);
       const templates = new Map(state.templates.map((t) => [t.id, t]));
       const signatures = { ...state.pendingExport?.signatures };
+      const uids = { ...state.pendingExport?.uids };
       for (const id of action.assignmentIds) {
-        const template = templates.get(state.assignments.find((a) => a.id === id)?.templateId ?? '');
+        const assignment = state.assignments.find((a) => a.id === id);
+        const template = templates.get(assignment?.templateId ?? '');
         // The newest file wins: it is what the calendar received last.
         if (template) signatures[id] = eventSignature(template);
+        if (assignment) uids[id] = assignment.calendarUid ?? assignment.id;
       }
       return {
         ...state,
@@ -86,6 +91,7 @@ export function reducer(state: AppData, action: Action): AppData {
           assignmentIds: [...ids],
           startedAt: state.pendingExport?.startedAt ?? new Date().toISOString(),
           signatures,
+          uids,
         },
       };
     }
@@ -93,6 +99,7 @@ export function reducer(state: AppData, action: Action): AppData {
       if (!state.pendingExport) return state;
       const ids = new Set(state.pendingExport.assignmentIds);
       const signatures = state.pendingExport.signatures ?? {};
+      const uids = state.pendingExport.uids ?? {};
       const at = new Date().toISOString();
       const templates = new Map(state.templates.map((t) => [t.id, t]));
       return {
@@ -101,13 +108,21 @@ export function reducer(state: AppData, action: Action): AppData {
           if (!ids.has(a.id)) return a;
           const template = templates.get(a.templateId);
           const signature = signatures[a.id] ?? (template && eventSignature(template));
-          return signature ? { ...a, exportedAt: at, exportedSignature: signature } : a;
+          if (!signature) return a;
+          const stamped = { ...a, exportedAt: at, exportedSignature: signature };
+          const uid = uids[a.id];
+          if (uid === undefined) return stamped;
+          // The confirmed events carry the UID the file had.
+          const { calendarUid: _, ...rest } = stamped;
+          return uid === a.id ? rest : { ...rest, calendarUid: uid };
         }),
         pendingExport: null,
       };
     }
     case 'export/dismiss':
       return { ...state, pendingExport: null };
+    case 'export/restore':
+      return { ...state, pendingExport: action.pending };
     case 'reset':
       return initialData(action.lang);
   }
